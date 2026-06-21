@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: smart-eldercare
+    env: python
+    region: singapore  # 新加坡节点，国内访问较快
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0

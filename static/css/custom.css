@@ -1,0 +1,161 @@
+/* 智慧康养 - 项目自定义样式 (基于 AdminLTE + Bootstrap 5) */
+
+/* ===== 全局微调 ===== */
+body { font-family: "PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,sans-serif; }
+.app-wrapper { min-height: 100vh; }
+.content-wrapper { padding: 1rem 1.5rem; }
+
+/* ===== 骨架屏加载动画 ===== */
+.skeleton { background: #f0f2f5; border-radius: 0.6rem; animation: shimmer 1.4s ease-in-out infinite; }
+.skeleton-bar { background: #e4e7eb; border-radius: 4px; height: 1.4rem; margin-top: 4px; width: 60%; }
+.skeleton-block { background: #f5f6f8; border-radius: 0.6rem; animation: shimmer 1.4s ease-in-out infinite; }
+@keyframes shimmer {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+/* ===== KPI 卡片行 ===== */
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 0.65rem; margin-bottom: 1rem; }
+.kpi { background: #fff; border-radius: 0.6rem; padding: 1rem 1.1rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.05); transition: box-shadow .2s, transform .2s; }
+.kpi:hover { box-shadow: 0 4px 12px rgba(0,0,0,.08); transform: translateY(-1px); }
+.kpi .label { font-size: .78rem; color: #6c757d; margin-bottom: .2rem; font-weight: 500; }
+.kpi .value { font-size: 1.55rem; font-weight: 700; line-height: 1.2; color: #212529; }
+.kpi .value.danger { color: #dc3545; }
+.kpi .value.warn { color: #fd7e14; }
+.kpi .foot { font-size: .7rem; color: #adb5bd; margin-top: .1rem; }
+
+/* ===== 仪表盘卡片 ===== */
+.card-dash { border: 1px solid rgba(0,0,0,.05); box-shadow: 0 1px 3px rgba(0,0,0,.04); border-radius: .6rem; transition: box-shadow .2s; }
+.card-dash:hover { box-shadow: 0 3px 10px rgba(0,0,0,.06); }
+
+/* ===== 监测大屏 ===== */
+.monitor-toolbar { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.monitor-toolbar .sim-status { display: flex; align-items: center; gap: .4rem; font-size: .82rem; }
+.sim-dot { width: 10px; height: 10px; border-radius: 50%; background: #28a745; display: inline-block; }
+.sim-dot.off { background: #dc3545; }
+.monitor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1rem; }
+
+.vital-card { background: #fff; border-radius: .6rem; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); border: 2px solid transparent; transition: border-color .3s, box-shadow .3s; position: relative; overflow: hidden; }
+.vital-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: transparent; transition: background .3s; }
+.vital-card.alerting { border-color: #dc3545; box-shadow: 0 0 0 3px rgba(220,53,69,.12); animation: alertPulse 2s ease-in-out infinite; }
+.vital-card.alerting::before { background: #dc3545; }
+@keyframes alertPulse { 0%,100%{box-shadow:0 0 0 3px rgba(220,53,69,.12)} 50%{box-shadow:0 0 0 8px rgba(220,53,69,.22)} }
+
+.vc-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .5rem; }
+.vc-room { font-size: .73rem; color: #6c757d; }
+.vc-name { font-size: 1rem; font-weight: 600; }
+.vc-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: .45rem; }
+.metric { text-align: center; padding: .4rem; background: #f8f9fa; border-radius: .4rem; transition: background .2s; }
+.metric:hover { background: #e9ecef; }
+.metric .m-label { font-size: .7rem; color: #6c757d; margin-bottom: .1rem; }
+.metric .m-value { font-size: 1.1rem; font-weight: 700; }
+.metric .m-value.bad { color: #dc3545; }
+.vc-foot { display: flex; justify-content: space-between; align-items: center; font-size: .73rem; color: #6c757d; margin-top: .5rem; padding-top: .5rem; border-top: 1px solid #f0f0f0; }
+.vc-actions { display: flex; gap: .5rem; margin-top: .6rem; }
+.vc-actions select { font-size: .8rem; }
+
+/* 心电波装饰 */
+.ecg-wrap { height: 28px; margin: 0 0 .2rem; overflow: hidden; }
+.ecg-scroll { animation: scrollEcg 2.5s linear infinite; }
+@keyframes scrollEcg { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ecg-line { fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+
+/* ===== 楼层房间状态图 ===== */
+.room-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.room-card { width: 82px; padding: 8px 6px; border-radius: .45rem; text-align: center; cursor: pointer; transition: all .2s; border: 2px solid transparent; position: relative; }
+.room-card:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,.1); }
+.room-card.ok { background: #d1f2e6; border-color: #a3dfc8; }
+.room-card.alerting { background: #fce4e4; border-color: #f5a5a5; animation: roomAlertPulse 1.5s ease-in-out infinite; }
+.room-card.offline { background: #fef3cd; border-color: #ffc107; }
+.room-card.empty { background: #f1f3f5; border-color: #dee2e6; opacity: .7; }
+.room-card .room-label { font-size: .7rem; color: #6c757d; font-weight: 600; }
+.room-card .room-name { font-size: .78rem; font-weight: 500; color: #212529; margin-top: 2px; }
+.room-card .room-alert-dot { position: absolute; top: 4px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: #dc3545; animation: blinkDot 1s infinite; }
+@keyframes roomAlertPulse { 0%,100%{border-color:#f5a5a5} 50%{border-color:#dc3545} }
+@keyframes blinkDot { 0%,100%{opacity:1} 50%{opacity:.3} }
+.room-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 2px 0 10px; vertical-align: middle; }
+.room-dot.ok { background: #a3dfc8; }
+.room-dot.warn-d { background: #f5a5a5; }
+.room-dot.off-d { background: #ffc107; }
+.room-dot.empty-d { background: #dee2e6; }
+
+/* ===== 预警动态条目 ===== */
+.alert-item { padding: .55rem .7rem; border-left: 3px solid transparent; border-radius: .3rem; margin-bottom: .35rem; background: #fff; transition: background .15s; }
+.alert-item:hover { background: #f8f9fa; }
+.alert-item.pending { border-left-color: #dc3545; background: #fff5f5; }
+.alert-item.resolved { border-left-color: #198754; }
+.alert-item.false-alarm { border-left-color: #6c757d; opacity: .7; }
+
+/* ===== 体征快速一览表 ===== */
+.vitals-quick-table th { font-size: .73rem; white-space: nowrap; }
+.vitals-quick-table td { font-size: .82rem; white-space: nowrap; }
+.vitals-quick-table tbody tr { transition: background .15s; }
+
+/* ===== 详细信息 K-V 列表 ===== */
+.kv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .45rem 1.2rem; }
+.kv-list .k { font-size: .73rem; color: #6c757d; }
+.kv-list .v { font-size: .86rem; font-weight: 500; }
+.detail-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1rem; }
+
+/* ===== 流程条 ===== */
+.flow-strip { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .2rem; padding: .2rem 0; }
+.flow-node { display: flex; align-items: center; gap: .35rem; font-size: .83rem; }
+.flow-node b { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #198754; color: #fff; font-size: .72rem; }
+.flow-sep { color: #adb5bd; font-size: .95rem; }
+
+/* ===== 图表容器 ===== */
+.chart-box { width: 100%; max-width: 600px; }
+.chart-box svg { display: block; width: 100%; height: auto; }
+
+/* ===== 搜索框 & 工具栏 ===== */
+.table-toolbar { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; flex-wrap: wrap; }
+
+/* ===== 阈值卡片 ===== */
+.threshold-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; }
+
+/* ===== 标签行(监测卡片的异常标签) ===== */
+.tag-row { display: flex; gap: .35rem; flex-wrap: wrap; }
+
+/* ===== Modal 中的表单 ===== */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem 1rem; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-error { display: none; color: #dc3545; font-size: .85rem; margin-bottom: .75rem; padding: .4rem .7rem; background: #fce4e4; border-radius: .35rem; }
+
+/* ===== 空状态 ===== */
+.empty-state { padding: 2.5rem 1rem; text-align: center; color: #adb5bd; font-size: .9rem; }
+.empty-state .big { font-size: 1.1rem; margin-bottom: .25rem; }
+
+/* ===== 按钮链接 ===== */
+.link-btn { background: none; border: none; color: #0d6efd; cursor: pointer; padding: 0; font-size: .85rem; text-decoration: none; }
+.link-btn:hover { text-decoration: underline; color: #0a58ca; }
+.link-btn:disabled { color: #adb5bd; cursor: default; text-decoration: none; }
+
+/* ===== Toast 容器 ===== */
+.toast-wrap { position: fixed; top: 1rem; right: 1rem; z-index: 9999; display: flex; flex-direction: column; gap: .5rem; }
+.toast-wrap .toast { min-width: 240px; }
+
+/* ===== 角色徽标颜色 ===== */
+.badge.bg-care-self { background-color: #198754 !important; }
+.badge.bg-care-half { background-color: #fd7e14 !important; }
+.badge.bg-care-full { background-color: #dc3545 !important; }
+
+/* ===== 预警徽标 ===== */
+.badge.bg-danger.bg-opacity-10 { background-color: rgba(220,53,69,.12) !important; }
+
+/* ===== 响应式微调 ===== */
+@media (max-width: 992px) {
+  .room-card { width: 68px; padding: 6px 4px; }
+  .room-card .room-name { font-size: .7rem; }
+}
+@media (max-width: 768px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .monitor-grid { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .kv-list { grid-template-columns: 1fr 1fr; }
+  .room-row { gap: 4px; }
+  .room-card { width: 58px; padding: 5px 3px; }
+  .room-card .room-label { font-size: .65rem; }
+  .room-card .room-name { font-size: .65rem; }
+}

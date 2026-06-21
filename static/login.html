@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>智慧康养 · 生命体征监测与预警系统</title>
+
+<!-- Fonts -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css" crossorigin="anonymous">
+
+<!-- Bootstrap 5 CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" crossorigin="anonymous">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" crossorigin="anonymous">
+
+<style>
+body { font-family: "PingFang SC","Microsoft YaHei","Source Sans 3",-apple-system,sans-serif; }
+.login-page { background: linear-gradient(135deg, #1a6b5a 0%, #0e4d3f 100%); min-height: 100vh; display: flex; align-items: center; }
+.login-box { width: 480px; }
+.brand-section { text-align: center; margin-bottom: 1.5rem; }
+.brand-section .brand-icon { font-size: 2.5rem; color: #fff; }
+.brand-section h1 { color: #fff; font-size: 1.6rem; font-weight: 700; }
+.brand-section p { color: rgba(255,255,255,.7); font-size: .85rem; margin-top: .25rem; }
+.demo-accounts { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,.08); }
+.demo-accounts .demo-label { font-size: .8rem; color: #6c757d; margin-bottom: .6rem; }
+.demo-accounts .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.demo-accounts .demo-chip { font-size: .78rem; padding: .35rem .5rem; border: 1px solid #dee2e6; border-radius: .35rem; background: #f8f9fa; cursor: pointer; text-align: left; transition: all .15s; }
+.demo-accounts .demo-chip:hover { background: #e9ecef; border-color: #0d6efd; }
+.demo-accounts .demo-chip b { display: block; font-size: .82rem; color: #212529; }
+.login-error { display: none; }
+.flow-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .6rem; margin-top: .75rem; font-size: .78rem; color: rgba(255,255,255,.6); }
+.flow-strip .step { display: flex; align-items: center; gap: .25rem; }
+.flow-strip .step b { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.15); color: #fff; font-size: .7rem; }
+</style>
+</head>
+<body class="login-page">
+<div class="login-box mx-auto">
+  <!-- Brand -->
+  <div class="brand-section">
+    <div class="brand-icon"><i class="bi bi-activity"></i></div>
+    <h1>智慧康养</h1>
+    <p>老人生命体征监测与预警系统</p>
+    <div class="flow-strip">
+      <span class="step"><b>1</b>建档</span><span style="color:rgba(255,255,255,.3)">·</span>
+      <span class="step"><b>2</b>绑定设备</span><span style="color:rgba(255,255,255,.3)">·</span>
+      <span class="step"><b>3</b>实时监测</span><span style="color:rgba(255,255,255,.3)">·</span>
+      <span class="step"><b>4</b>异常预警</span><span style="color:rgba(255,255,255,.3)">·</span>
+      <span class="step"><b>5</b>处置</span><span style="color:rgba(255,255,255,.3)">·</span>
+      <span class="step"><b>6</b>健康报告</span>
+    </div>
+  </div>
+
+  <!-- Login Card -->
+  <div class="card">
+    <div class="card-body login-card-body p-4">
+      <p class="text-center text-secondary mb-3" style="font-size:.9rem;">账号登录 · 按角色划分权限</p>
+
+      <div id="loginError" class="alert alert-danger d-none" role="alert"></div>
+
+      <form id="loginForm">
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="bi bi-person"></i></span>
+          <input type="text" class="form-control" id="account" name="account" placeholder="登录账号（如 admin01）" autocomplete="username" required>
+        </div>
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input type="password" class="form-control" id="password" name="password" placeholder="密码（统一 123456）" autocomplete="current-password" required>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-success" id="loginBtn">登 录</button>
+        </div>
+      </form>
+
+      <div class="demo-accounts">
+        <div class="demo-label"><i class="bi bi-people me-1"></i>演示账号（点击自动填入）</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-chip" data-account="admin01"><b>admin01</b>行政人员</button>
+          <button type="button" class="demo-chip" data-account="nurse01"><b>nurse01</b>医护人员·值班</button>
+          <button type="button" class="demo-chip" data-account="doctor01"><b>doctor01</b>医生</button>
+          <button type="button" class="demo-chip" data-account="sysadmin"><b>sysadmin</b>系统管理员</button>
+          <button type="button" class="demo-chip" data-account="family01"><b>family01</b>家属</button>
+          <button type="button" class="demo-chip" data-account="nurse02"><b>nurse02</b>医护人员·休息</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
+
+<script>
+// ====== 每次页面显示时强制重置表单（解决 bfcache 导致"登录中..."卡住的问题）======
+function resetLoginForm(){
+  var btn = document.getElementById("loginBtn");
+  if (btn) { btn.disabled = false; btn.textContent = "登 录"; }
+  var errBox = document.getElementById("loginError");
+  if (errBox) errBox.classList.add("d-none");
+  // 不重置账号密码输入框，保留用户已填的内容
+}
+// 立即执行一次
+resetLoginForm();
+// 从浏览器 bfcache 恢复时也必须重置（关键修复！）
+window.addEventListener("pageshow", function(e){
+  if (e.persisted) { resetLoginForm(); }
+});
+
+// ====== 快捷填入演示账号 ======
+document.querySelectorAll(".demo-chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.getElementById("account").value = chip.dataset.account;
+    document.getElementById("password").value = "123456";
+    document.getElementById("account").focus();
+  });
+});
+
+// ====== 登录表单提交 ======
+var form = document.getElementById("loginForm");
+var errBox = document.getElementById("loginError");
+var btn = document.getElementById("loginBtn");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  errBox.classList.add("d-none");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>登录中...';
+  fetch("/api/login", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      account: document.getElementById("account").value.trim(),
+      password: document.getElementById("password").value
+    })
+  }).then(function(r){ return r.json().then(function(data){ return {ok: r.ok, data: data}; }); })
+    .then(function(res){
+      if (!res.ok) {
+        errBox.textContent = res.data.error || "登录失败";
+        errBox.classList.remove("d-none");
+        btn.disabled = false;
+        btn.textContent = "登 录";
+        return;
+      }
+      // 用 replace 避免登录成功页存入 bfcache
+      window.location.replace("/app");
+    })
+    .catch(function(){
+      errBox.textContent = "网络错误，请确认后端服务是否已启动";
+      errBox.classList.remove("d-none");
+      btn.disabled = false;
+      btn.textContent = "登 录";
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.db
+
+# Virtualenv
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# AdminLTE (loaded from CDN)
+AdminLTE-master/
+
+# OS
+.DS_Store
+Thumbs.db
